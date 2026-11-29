@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Lunex.GameInspector.Cli/Lunex.GameInspector.Cli.csproj" />
+  <Project Path="Lunex.GameInspector.Core/Lunex.GameInspector.Core.csproj" />
+  <Project Path="Lunex.GameInspector.Scanner/Lunex.GameInspector.Scanner.csproj" />
+  <Project Path="Lunex.GameInspector.Tests/Lunex.GameInspector.Tests.csproj" />
+</Solution>
