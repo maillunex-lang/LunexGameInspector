@@ -5,7 +5,7 @@ namespace Lunex.GameInspector.Core;
 public enum Confidence { Confirmed, Inferred, Unknown }
 public enum FileKind { Source, Configuration, UnityAsset, Image, Audio, Archive, Binary, Text, Unknown }
 
-public sealed record ScannedFile(string RelativePath, FileKind Kind, long? SizeBytes, string? Sha256);
+public sealed record ScannedFile(string RelativePath, FileKind Kind, long? SizeBytes, string? Sha256, string? FileIdentity = null);
 public sealed record ScanDiagnostic(string Code, string RelativePath);
 public sealed record ScanProgress(long FilesProcessed, string RelativePath);
 public sealed record ScanResult(int SchemaVersion, IReadOnlyList<ScannedFile> Files,

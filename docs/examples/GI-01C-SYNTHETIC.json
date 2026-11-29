@@ -1,0 +1,142 @@
+{
+  "note": "GI-01C synthetic contract examples only. Illustrative JSON, not final IPC wire format.",
+  "protocolMajor": 2,
+  "analyzers": [
+    {
+      "id": "example.unity.meta",
+      "version": "0.0.1",
+      "formats": [
+        {
+          "formatId": "unity-meta",
+          "extensions": [
+            ".meta"
+          ],
+          "signatures": [],
+          "supportedVersions": [
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "sample": {
+        "typeId": "unity.asset-guid",
+        "value": {
+          "guid": "0123456789abcdef0123456789abcdef"
+        },
+        "evidence": {
+          "relativePath": "Assets/demo.prefab.meta",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "startLine": 1,
+          "endLine": 3
+        },
+        "confidence": "confirmed"
+      }
+    },
+    {
+      "id": "example.csharp",
+      "version": "0.0.1",
+      "formats": [
+        {
+          "formatId": "csharp-source",
+          "extensions": [
+            ".cs"
+          ],
+          "signatures": [],
+          "supportedVersions": [
+            "C#"
+          ]
+        }
+      ],
+      "sample": {
+        "typeId": "csharp.symbol",
+        "value": {
+          "qualifiedName": "Demo.Actor.Move"
+        },
+        "evidence": {
+          "relativePath": "Scripts/Actor.cs",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "startLine": 3,
+          "endLine": 7
+        },
+        "confidence": "confirmed"
+      }
+    },
+    {
+      "id": "example.lua",
+      "version": "0.0.1",
+      "formats": [
+        {
+          "formatId": "lua-source",
+          "extensions": [
+            ".lua"
+          ],
+          "signatures": [],
+          "supportedVersions": [
+            "5.1",
+            "5.2",
+            "5.3",
+            "5.4"
+          ]
+        }
+      ],
+      "sample": {
+        "typeId": "lua.module",
+        "value": {
+          "name": "demo.inventory"
+        },
+        "evidence": {
+          "relativePath": "Scripts/inventory.lua",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "startLine": 1,
+          "endLine": 4
+        },
+        "confidence": "inferred"
+      }
+    },
+    {
+      "id": "example.unity.assetbundle",
+      "version": "0.0.1",
+      "formats": [
+        {
+          "formatId": "unity-assetbundle",
+          "extensions": [
+            ".bundle",
+            ".unity3d"
+          ],
+          "signatures": [
+            {
+              "offset": 0,
+              "hexBytes": "556e6974794653"
+            },
+            {
+              "offset": 0,
+              "hexBytes": "556e697479526177"
+            },
+            {
+              "offset": 0,
+              "hexBytes": "556e697479576562"
+            }
+          ],
+          "supportedVersions": [
+            "UnityFS",
+            "UnityRaw",
+            "UnityWeb"
+          ]
+        }
+      ],
+      "sample": {
+        "typeId": "unity.bundle-header",
+        "value": {
+          "signature": "UnityFS"
+        },
+        "evidence": {
+          "relativePath": "Bundles/demo.bundle",
+          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "startByte": 0,
+          "lengthBytes": 7
+        },
+        "confidence": "confirmed"
+      }
+    }
+  ]
+}

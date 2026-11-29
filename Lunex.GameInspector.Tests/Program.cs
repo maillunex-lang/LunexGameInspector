@@ -6,16 +6,32 @@ using System.Text.Json;
 using Lunex.GameInspector.Core;
 using Lunex.GameInspector.Scanner;
 
+if (args is ["--gi-send-ctrlc", var processId])
+    return WindowsCtrlCancelTests.SendCtrlCFromHelper(int.Parse(processId));
+
 var tests = new (string Name, Func<Task> Run)[]
 {
     ("Empty tree, Unicode, nested and long paths, large file, unchanged source and repeatable JSON", Inventory),
     ("File access denied and remaining files scanned", AccessDenied),
     ("Cancellation before and during scan and before report", Cancellation),
     ("Junction loop skipped and linked roots and destinations refused", ReparsePoints),
-    ("Report refuses source and existing output", OutputGuard)
+    ("Report refuses source and existing output", OutputGuard),
+    ("Windows file/directory symlinks", WindowsSecurityTests.Symlinks),
+    ("NTFS mount-point reparse tag on synthetic junction", WindowsReparseTagTests.JunctionMountPointTag),
+    ("Native handle guards and concurrent directory replacement", WindowsSecurityTests.HandlesAndConcurrentRename),
+    ("Hardlinks and native file identity", WindowsSecurityTests.Hardlinks),
+    ("SUBST, ADS, alternate Windows paths", WindowsSecurityTests.PathAliases),
+    ("Concurrent file mutation and changedDuringScan", WindowsSecurityTests.ChangedWhileReading),
+    ("Report save failures and rollback", WindowsSecurityTests.SaveFailures),
+    ("Report output directory concurrent substitution", WindowsSecurityTests.ReportDirectorySwap),
+    ("Destination collision during final report publication", WindowsSecurityTests.SaveDestinationAppearsDuringCommit),
+    ("Analyzer protocol v2 evidence validation", WindowsSecurityTests.EvidenceContract),
+    ("Windows CTRL+BREAK console cancellation exit 130", WindowsCtrlCancelTests.CtrlBreakExit130),
+    ("Windows isolated-console CTRL+C exit 130", WindowsCtrlCancelTests.CtrlCExit130)
 };
 
 int failures = 0;
+int skipped = 0;
 foreach (var test in tests)
 {
     try
@@ -23,13 +39,18 @@ foreach (var test in tests)
         await test.Run();
         Console.WriteLine($"PASS {test.Name}");
     }
+    catch (SkipTestException ex)
+    {
+        skipped++;
+        Console.WriteLine($"SKIP {test.Name}: {ex.Message}");
+    }
     catch (Exception ex)
     {
         failures++;
         Console.Error.WriteLine($"FAIL {test.Name}: {ex}");
     }
 }
-Console.WriteLine($"{tests.Length - failures}/{tests.Length} passed");
+Console.WriteLine($"{tests.Length - failures - skipped}/{tests.Length} passed, {skipped} skipped");
 return failures == 0 ? 0 : 1;
 
 static async Task Inventory()
@@ -71,7 +92,7 @@ static async Task Inventory()
     await JsonReport.SaveAsync(fixture.Source, b, second);
     Check(File.ReadAllBytes(a).SequenceEqual(File.ReadAllBytes(b)), "JSON reproducibility");
     using var json = JsonDocument.Parse(File.ReadAllBytes(a));
-    Check(json.RootElement.GetProperty("schemaVersion").GetInt32() == 1, "Versioned JSON");
+    Check(json.RootElement.GetProperty("schemaVersion").GetInt32() == 2, "Versioned JSON");
     Check(before.SequenceEqual(Snapshot(fixture.Source)), "Source names, bytes, attributes and write times");
 }
 
